@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiago Roberto DeAlmeida | Assessor & Análise de Dados</title>
+  <meta name="description" content="Portfólio profissional de Tiago Roberto DeAlmeida, Assessor na Prefeitura de Campinas-SP, estudante de Gestão Pública e técnico em computação com foco em Power BI e análise de dados.">
+  
+  <!-- Open Graph / Compartilhamento -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tiago Roberto DeAlmeida | Assessor & Análise de Dados">
+  <meta property="og:description" content="Transformar dados em experiência. Conheça meus projetos em Power BI, formação em Gestão Pública e experiência na Prefeitura de Campinas.">
+  <meta property="og:image" content="https://SEU-PROJETO.vercel.app/img/tiagao.pdf">
+
+  <!-- Google Fonts: Poppins e Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    /* =========================================
+       VARIÁVEIS E TEMAS (ESCURO PADRÃO / CLARO)
+       ========================================= */
+    :root {
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --accent: #0EA5E9;
+      --gradient: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
+      
+      /* Tema Escuro (Padrão) */
+      --bg-body: #090D16;
+      --bg-surface: #111827;
+      --bg-surface-hover: #172033;
+      --bg-header: rgba(9, 13, 22, 0.85);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border-color: #1E293B;
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      --tag-tech-bg: rgba(37, 99, 235, 0.15);
+      --tag-tech-text: #60A5FA;
+      --tag-tech-border: rgba(37, 99, 235, 0.35);
+      --tag-soft-bg: rgba(14, 165, 233, 0.15);
+      --tag-soft-text: #38BDF8;
+      --tag-soft-border: rgba(14, 165, 233, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg-body: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-surface-hover: #F1F5F9;
+      --bg-header: rgba(248, 250, 252, 0.88);
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border-color: #E2E8F0;
+      --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --tag-tech-bg: #EFF6FF;
+      --tag-tech-text: #1D4ED8;
+      --tag-tech-border: #BFDBFE;
+      --tag-soft-bg: #F0F9FF;
+      --tag-soft-text: #0369A1;
+      --tag-soft-border: #BAE6FD;
+    }
+
+    /* =========================================
+       RESET E BASE
+       ========================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-body);
+      background-image: 
+        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.12), transparent 38%),
+        radial-gradient(circle at 88% 35%, rgba(14, 165, 233, 0.10), transparent 38%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Foco visível para acessibilidade */
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* =========================================
+       MENU FIXO (HEADER)
+       ========================================= */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gradient);
+      display: inline-block;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    .nav-link {
+      font-size: 0.925rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .icon-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .hamburger-btn {
+      display: none;
+    }
+
+    /* =========================================
+       SEÇÕES E TÍTULOS
+       ========================================= */
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      font-weight: 700;
+      display: inline-block;
+      position: relative;
+      padding-bottom: 0.6rem;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 64px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--gradient);
+    }
+
+    /* =========================================
+       HERO (TOPO)
+       ========================================= */
+    .hero {
+      padding-top: 8.5rem;
+      padding-bottom: 5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.35fr 0.65fr;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: var(--tag-tech-bg);
+      color: var(--tag-tech-text);
+      border: 1px solid var(--tag-tech-border);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-name {
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-name span {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .hero-meta i {
+      color: var(--accent);
+    }
+
+    .hero-tagline {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      font-weight: 600;
+      color: var(--text-main);
+      border-left: 4px solid var(--accent);
+      padding-left: 1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.45rem;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.55);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 12px 24px -6px rgba(14, 165, 233, 0.65);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background-color: var(--bg-surface-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--accent);
+    }
+
+    /* =========================================
+       CARDS E ESTRUTURAS INTERNAS
+       ========================================= */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(14, 165, 233, 0.45);
+    }
+
+    /* Sobre Mim */
+    .about-card p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 75ch;
+    }
+
+    .about-card p + p {
+      margin-top: 1rem;
+    }
+
+    /* Habilidades */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .skill-group-title {
+      font-size: 1.1rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .skill-group-title i {
+      color: var(--accent);
+    }
+
+    .tags-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .tag-tech {
+      background-color: var(--tag-tech-bg);
+      color: var(--tag-tech-text);
+      border: 1px solid var(--tag-tech-border);
+    }
+
+    .tag-soft {
+      background-color: var(--tag-soft-bg);
+      color: var(--tag-soft-text);
+      border: 1px solid var(--tag-soft-border);
+    }
+
+    /* Projetos */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .project-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-img-wrapper {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #0F172A;
+      border-bottom: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .project-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .project-card:hover .project-img-wrapper img {
+      transform: scale(1.03);
+    }
+
+    .project-body {
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .project-title {
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+      font-size: 0.975rem;
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .project-tag {
+      font-size: 0.8rem;
+      padding: 0.35rem 0.75rem;
+    }
+
+    /* Linha do Tempo (Experiência) */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      border-left: 2px solid var(--border-color);
+      margin-left: 0.5rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2.45rem;
+      top: 1.5rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--gradient);
+      box-shadow: 0 0 0 4px var(--bg-body);
+    }
+
+    .timeline-date {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-role {
+      font-size: 1.2rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-org {
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-note {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Formação e Certificados */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .edu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .edu-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.1rem;
+    }
+
+    .edu-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--tag-tech-bg);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .edu-year {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-title {
+      font-size: 1.15rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-inst {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Contato */
+    .contact-card {
+      text-align: center;
+      padding: 2.75rem 1.75rem;
+    }
+
+    .contact-text {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 56ch;
+      margin: 0 auto 2rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    /* Rodapé */
+    .footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2rem 0;
+      margin-top: 2rem;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.925rem;
+      color: var(--text-muted);
+    }
+
+    .back-to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: color 0.2s ease;
+    }
+
+    .back-to-top:hover {
+      color: var(--accent);
+    }
+
+    /* =========================================
+       MENU MOBILE (HAMBÚRGUER)
+       ========================================= */
+    @media (max-width: 860px) {
+      .hamburger-btn {
+        display: inline-flex;
+      }
+
+      .nav-list {
+        position: fixed;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-surface);
+        border-bottom: 1px solid var(--border-color);
+        flex-direction: column;
+        padding: 1.5rem 1.25rem;
+        gap: 1.1rem;
+        transform: translateY(-130%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+      }
+
+      .nav-list.active {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-link {
+        font-size: 1.05rem;
+        display: block;
+        padding: 0.25rem 0;
+      }
+    }
+
+    /* =========================================
+       ANIMAÇÕES DE ENTRADA (SCROLL)
+       ========================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .card, .btn, .icon-btn, .project-img-wrapper img {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body id="topo">
+
+  <!-- 1. MENU FIXO NO TOPO -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="#topo" class="logo">
+        <span class="logo-dot" aria-hidden="true"></span>
+        Tiago DeAlmeida
+      </a>
+
+      <div class="nav-right">
+        <nav aria-label="Navegação principal">
+          <ul class="nav-list" id="nav-list">
+            <li><a href="#sobre" class="nav-link">Sobre</a></li>
+            <li><a href="#habilidades" class="nav-link">Habilidades</a></li>
+            <li><a href="#projetos" class="nav-link">Projetos</a></li>
+            <li><a href="#experiencia" class="nav-link">Experiência</a></li>
+            <li><a href="#formacao" class="nav-link">Formação</a></li>
+            <li><a href="#certificados" class="nav-link">Certificados</a></li>
+            <li><a href="#contato" class="nav-link">Contato</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Alternar tema claro e escuro">
+            <i class="fa-solid fa-sun" id="theme-icon" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" class="icon-btn hamburger-btn" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="nav-list">
+            <i class="fa-solid fa-bars" id="menu-icon" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO (TOPO - SOMENTE TEXTO) -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="reveal">
+            <div class="hero-badge">
+              <i class="fa-solid fa-landmark" aria-hidden="true"></i>
+              Setor Público &amp; Inteligência de Dados
+            </div>
+
+            <h1 class="hero-name">
+              Tiago Roberto <span>DeAlmeida</span>
+            </h1>
+
+            <div class="hero-meta">
+              <span><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Assessor</span>
+              <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Campinas-SP</span>
+            </div>
+
+            <p class="hero-tagline">
+              "Transformar dados em experiência"
+            </p>
+
+            <div class="hero-buttons">
+              <a href="#projetos" class="btn btn-primary">
+                <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+                Ver projetos
+              </a>
+              <a href="#contato" class="btn btn-secondary">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                Fale comigo
+              </a>
+              <a href="curriculo.pdf" download class="btn btn-outline">
+                <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+                Baixar currículo
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SOBRE MIM -->
+    <section id="sobre" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Sobre Mim</h2>
+        </div>
+
+        <div class="card about-card">
+          <p>
+            Sou estudante de Gestão Pública e técnico em computação, atuando como assessor na Prefeitura de Campinas-SP. Unindo a base técnica em tecnologia da informação com a vivência na administração pública, busco estruturar informações e apoiar rotinas operacionais e estratégicas com clareza e eficiência.
+          </p>
+          <p>
+            [Opcional: adicione aqui uma frase sobre seus objetivos profissionais ou áreas de interesse dentro da gestão e análise de dados.]
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HABILIDADES -->
+    <section id="habilidades" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Habilidades</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="card">
+            <h3 class="skill-group-title">
+              <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
+              Técnicas e Ferramentas
+            </h3>
+            <div class="tags-wrapper">
+              <span class="tag tag-tech">
+                <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+                Power BI
+              </span>
+              <span class="tag tag-tech">
+                <i class="fa-solid fa-table" aria-hidden="true"></i>
+                Excel
+              </span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="skill-group-title">
+              <i class="fa-solid fa-users" aria-hidden="true"></i>
+              Gestão Pública e Comportamentais
+            </h3>
+            <div class="tags-wrapper">
+              <span class="tag tag-soft">
+                <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+                Trabalho em equipe
+              </span>
+              <span class="tag tag-soft">
+                <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                Rotinas da Administração Pública
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROJETOS -->
+    <section id="projetos" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Projetos</h2>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Projeto 1 -->
+          <article class="card project-card">
+            <div class="project-img-wrapper">
+              <img src="img/Condominio.png" alt="Tela do Dashboard Condomínio desenvolvido no Power BI" loading="lazy">
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Dashboard Condomínio</h3>
+              <p class="project-desc">
+                Analisei todo o condomínio em um dashboard interativo para acompanhamento de indicadores e visão consolidada das informações.
+              </p>
+              <div class="project-footer">
+                <span class="tag tag-tech project-tag">
+                  <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+                  Power BI
+                </span>
+                <a href="https://drive.google.com/drive/folders/10RimBD7Go8FJPUtHuMSQAX-joIw6QwmW" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  Ver projeto
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projeto 2 -->
+          <article class="card project-card">
+            <div class="project-img-wrapper">
+              <img src="img/Eletronicos.png" alt="Tela do Dashboard de Loja de Eletrônicos desenvolvido no Power BI" loading="lazy">
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Dashboard de Loja de Eletrônicos</h3>
+              <p class="project-desc">
+                Análise detalhada de uma loja de eletrônicos, organizando os dados comerciais para facilitar a leitura de desempenho.
+              </p>
+              <div class="project-footer">
+                <span class="tag tag-tech project-tag">
+                  <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+                  Power BI
+                </span>
+                <a href="https://drive.google.com/drive/folders/1W2ddlBwofE_IXE6R9S9UDnAyteK_howh" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  Ver projeto
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EXPERIÊNCIA (LINHA DO TEMPO) -->
+    <section id="experiencia" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Experiência</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="card">
+              <span class="timeline-date">2026</span>
+              <h3 class="timeline-role">Assessor</h3>
+              <p class="timeline-org">Prefeitura de Campinas</p>
+              <p class="timeline-note">
+                Atuação no suporte administrativo e institucional junto à gestão municipal. [Opcional: descreva brevemente suas principais responsabilidades no cargo.]
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FORMAÇÃO -->
+    <section id="formacao" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Formação</h2>
+        </div>
+
+        <div class="edu-grid">
+          <div class="card edu-card">
+            <div class="edu-icon">
+              <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+            </div>
+            <div>
+              <span class="edu-year">2024 – 2026</span>
+              <h3 class="edu-title">Gestão Pública</h3>
+              <p class="edu-inst">Anhanguera</p>
+            </div>
+          </div>
+
+          <div class="card edu-card">
+            <div class="edu-icon">
+              <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+            </div>
+            <div>
+              <span class="edu-year">[Ano de conclusão]</span>
+              <h3 class="edu-title">Técnico em Computação</h3>
+              <p class="edu-inst">[Nome da instituição técnica]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CERTIFICADOS -->
+    <section id="certificados" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Certificados</h2>
+        </div>
+
+        <div class="edu-grid">
+          <div class="card edu-card">
+            <div class="edu-icon">
+              <i class="fa-solid fa-award" aria-hidden="true"></i>
+            </div>
+            <div>
+              <span class="edu-year">2026</span>
+              <h3 class="edu-title">Power BI</h3>
+              <p class="edu-inst">Fundação Bradesco</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 & 10. CONTATO + BOTÃO DE CURRÍCULO -->
+    <section id="contato" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Contato</h2>
+        </div>
+
+        <div class="card contact-card">
+          <p class="contact-text">
+            Estou disponível para conversar sobre oportunidades na área de gestão pública, assessoria e análise de dados. Entre em contato pelo canal de sua preferência:
+          </p>
+
+          <div class="contact-actions">
+            <a href="mailto:Tiagaobigbig@gmail.com" class="btn btn-primary">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              Tiagaobigbig@gmail.com
+            </a>
+
+            <a href="https://wa.me/5519994775946" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              WhatsApp: (19) 99477-5946
+            </a>
+
+            <a href="curriculo.pdf" download class="btn btn-outline">
+              <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+              Baixar currículo
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. RODAPÉ -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Tiago Roberto DeAlmeida</p>
+      <a href="#topo" class="back-to-top">
+        Voltar ao topo
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Alternância de Tema (Escuro padrão / Claro) com localStorage
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const htmlEl = document.documentElement;
+
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        htmlEl.setAttribute('data-theme', 'light');
+        themeIcon.classList.replace('fa-sun', 'fa-moon');
+      } else {
+        htmlEl.removeAttribute('data-theme');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+      }
+    }
+
+    const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const isLight = htmlEl.getAttribute('data-theme') === 'light';
+      const nextTheme = isLight ? 'dark' : 'light';
+      applyTheme(nextTheme);
+      localStorage.setItem('portfolio-theme', nextTheme);
+    });
+
+    // 2. Menu Hambúrguer Responsivo
+    const menuToggle = document.getElementById('menu-toggle');
+    const menuIcon = document.getElementById('menu-icon');
+    const navList = document.getElementById('nav-list');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function closeMenu() {
+      navList.classList.remove('active');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Abrir menu de navegação');
+      menuIcon.classList.replace('fa-xmark', 'fa-bars');
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navList.classList.toggle('active');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+      if (isOpen) {
+        menuIcon.classList.replace('fa-bars', 'fa-xmark');
+      } else {
+        menuIcon.classList.replace('fa-xmark', 'fa-bars');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    // 3. Animações de Entrada ao Rolar (IntersectionObserver)
+    const reveals = document.querySelectorAll('.reveal');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      reveals.forEach(el => el.classList.add('visible'));
+    } else {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      reveals.forEach(el => observer.observe(el));
+    }
+  </script>
+</body>
+</html>
